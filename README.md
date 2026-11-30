@@ -1,20 +1,29 @@
-# WG Tunnel
+<div align="center">
 
-WG Tunnel is an Android client for [WireGuard](https://www.wireguard.com/) and [AmneziaWG](https://docs.amnezia.org/documentation/amnezia-wg/), inspired by the official WireGuard Android app. It adds advanced features like auto-tunneling, tunnel-in-a-tunnel multihop, lockdown (a tunnel-independent kill switch), local proxying (a local SOCKS5/HTTP proxy), and many more!
+<img src="assets/logo.svg" alt="WG Tunnel logo" width="96" height="96" />
 
-**Get the app**
+# WG Tunnel Android
 
-[![Zapstore](https://img.shields.io/badge/Zapstore-111111?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOSIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDE5IDMyIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTguODM3OSAxMy45NzExTDguODQ5NTYgMC4zNTYwODZDOC4zMDQ2NCAtMC4zODY2ODQgNy4xMDQzOCAwLjEyODQ3OSA3LjMwMTAzIDEuMDIwNzNMOS4wNDY4NiA4Ljk0MjMyQzkuMTYyNjggOS40Njc4MyA4Ljc0ODg3IDkuOTYyNjYgOC4xOTY0MSA5Ljk1OTNMMC44NzEwMzIgOS45MTQ3N0MwLjE5NDkzNCA5LjkxMDY2IC0wLjIyMzk3NSAxMC42MjkzIDAuMTI2NzQ4IDExLjE5MTZMNy42OTc0MyAyMy4zMjk3QzcuOTk5NTcgMjMuODE0MSA3LjczMjY0IDI0LjQ0NDcgNy4xNjc0NCAyNC41ODE2TDUuNDA5NTggMjUuMDA3NkM0LjcwMTk5IDI1LjE3OSA0LjUxNzI3IDI2LjA3MzQgNS4xMDE4NiAyNi40OTc0TDEyLjQ1NzIgMzEuODMyNkMxMi45NTU0IDMyLjE5NCAxMy42NzExIDMxLjk0MTEgMTMuODE0NyAzMS4zNTI5TDE1Ljg1MDUgMjMuMDE1MkMxNi4wMTM3IDIyLjM0NjUgMTUuMzI4MSAyMS43ODAxIDE0LjY3NjIgMjIuMDQ1MkwxMy4wNjYxIDIyLjcwMDFDMTIuNTYxOSAyMi45MDUyIDExLjk5MSAyMi42MDkyIDExLjg4NDkgMjIuMDg3N0wxMC43NTIxIDE2LjUyMjRDMTAuNjQ4NiAxNi4wMTQgMTEuMDM4IDE1LjUzNjUgMTEuNTcwNCAxNS41MTg4TDE4LjE2MzkgMTUuMjk5OEMxOC44NTI5IDE1LjI3NjkgMTkuMjM4MyAxNC41MTcgMTguODM3OSAxMy45NzExWiIvPjwvc3ZnPg%3D%3D&logoColor=white)](https://zapstore.dev/apps/com.zaneschepke.wireguardautotunnel)
-[![Google Play](https://img.shields.io/badge/Google_Play-4285F4?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.zaneschepke.wireguardautotunnel)
-[![IzzyOnDroid](https://img.shields.io/static/v1?style=for-the-badge&message=IzzyOnDroid&color=8AA32E&logo=F-Droid&logoColor=FFFFFF&label=)](https://apt.izzysoft.de/fdroid/index/apk/com.zaneschepke.wireguardautotunnel)
-[![WG Tunnel F-Droid](https://img.shields.io/static/v1?style=for-the-badge&message=WGT%20F-Droid&color=5A9A9B&logo=F-Droid&logoColor=FFFFFF&label=)](https://fdroid.wgtunnel.com)
-[![Obtainium](https://img.shields.io/badge/Obtainium-8B5CF6?style=for-the-badge&logo=Obtainium&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.zaneschepke.wireguardautotunnel%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fzaneschepke%2Fwgtunnel%22%2C%22author%22%3A%22zaneschepke%22%2C%22name%22%3A%22WG%20Tunnel%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22WG%20Tunnel%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22Zane%20Schepke%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3Anull%7D)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wgtunnel/android/releases/latest)
+**An advanced, open-source client for [WireGuard](https://www.wireguard.com/) and [AmneziaWG](https://docs.amnezia.org/documentation/amnezia-wg/) on Android.**
 
-**Community**
+Auto-tunneling, tunnel-in-a-tunnel multihop, a tunnel-independent kill switch, local SOCKS5/HTTP proxying and much more, inspired by the official WireGuard app.
 
-[![Telegram](https://img.shields.io/badge/Telegram-26A5E4.svg?style=for-the-badge&logo=Telegram&logoColor=white)](https://t.me/wgtunnel)
-[![Matrix](https://img.shields.io/badge/Matrix-000000.svg?style=for-the-badge&logo=Matrix&logoColor=white)](https://matrix.to/#/#wg-tunnel-space:matrix.org)
+[![Zapstore](https://img.shields.io/badge/Zapstore-21272a?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOSIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDE5IDMyIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTguODM3OSAxMy45NzExTDguODQ5NTYgMC4zNTYwODZDOC4zMDQ2NCAtMC4zODY2ODQgNy4xMDQzOCAwLjEyODQ3OSA3LjMwMTAzIDEuMDIwNzNMOS4wNDY4NiA4Ljk0MjMyQzkuMTYyNjggOS40Njc4MyA4Ljc0ODg3IDkuOTYyNjYgOC4xOTY0MSA5Ljk1OTNMMC44NzEwMzIgOS45MTQ3N0MwLjE5NDkzNCA5LjkxMDY2IC0wLjIyMzk3NSAxMC42MjkzIDAuMTI2NzQ4IDExLjE5MTZMNy42OTc0MyAyMy4zMjk3QzcuOTk5NTcgMjMuODE0MSA3LjczMjY0IDI0LjQ0NDcgNy4xNjc0NCAyNC41ODE2TDUuNDA5NTggMjUuMDA3NkM0LjcwMTk5IDI1LjE3OSA0LjUxNzI3IDI2LjA3MzQgNS4xMDE4NiAyNi40OTc0TDEyLjQ1NzIgMzEuODMyNkMxMi45NTU0IDMyLjE5NCAxMy42NzExIDMxLjk0MTEgMTMuODE0NyAzMS4zNTI5TDE1Ljg1MDUgMjMuMDE1MkMxNi4wMTM3IDIyLjM0NjUgMTUuMzI4MSAyMS43ODAxIDE0LjY3NjIgMjIuMDQ1MkwxMy4wNjYxIDIyLjcwMDFDMTIuNTYxOSAyMi45MDUyIDExLjk5MSAyMi42MDkyIDExLjg4NDkgMjIuMDg3N0wxMC43NTIxIDE2LjUyMjRDMTAuNjQ4NiAxNi4wMTQgMTEuMDM4IDE1LjUzNjUgMTEuNTcwNCAxNS41MTg4TDE4LjE2MzkgMTUuMjk5OEMxOC44NTI5IDE1LjI3NjkgMTkuMjM4MyAxNC41MTcgMTguODM3OSAxMy45NzExWiIvPjwvc3ZnPg%3D%3D&logoColor=white)](https://zapstore.dev/apps/com.zaneschepke.wireguardautotunnel)
+[![Google Play](https://img.shields.io/badge/Google_Play-21272a?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.zaneschepke.wireguardautotunnel)
+[![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-21272a?style=for-the-badge&logo=fdroid&logoColor=white)](https://apt.izzysoft.de/fdroid/index/apk/com.zaneschepke.wireguardautotunnel)
+[![WG Tunnel F-Droid](https://img.shields.io/badge/WGT_F--Droid-21272a?style=for-the-badge&logo=fdroid&logoColor=white)](https://fdroid.wgtunnel.com)
+[![Obtainium](https://img.shields.io/badge/Obtainium-21272a?style=for-the-badge&logo=obtainium&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.zaneschepke.wireguardautotunnel%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fzaneschepke%2Fwgtunnel%22%2C%22author%22%3A%22zaneschepke%22%2C%22name%22%3A%22WG%20Tunnel%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22WG%20Tunnel%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22Zane%20Schepke%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3Anull%7D)
+[![GitHub](https://img.shields.io/badge/GitHub-21272a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wgtunnel/android/releases/latest)
+
+[Website](https://wgtunnel.com) · [Docs](https://wgtunnel.com/docs/getting-started/) · [Telegram](https://t.me/wgtunnel) · [Matrix](https://matrix.to/#/#wg-tunnel-space:matrix.org) · [Sponsor](https://github.com/sponsors/zaneschepke)
+
+<!-- TOP-SPONSORS-START -->
+**Sponsored by**
+
+<a href="https://getblancvpn.com"><img src="https://raw.githubusercontent.com/wgtunnel/sponsors/master/output/top/blancvpn.svg" alt="BlancVPN" height="64" /></a>
+<!-- TOP-SPONSORS-END -->
+
+</div>
 
 ## Screenshots
 
@@ -101,6 +110,18 @@ includeBuild("../core") {
 
 Please restore the commented `includeBuild` before opening a PR.
 
+## Sponsors
+
+WG Tunnel would not be possible without the sponsors that keep it going. Thank you so much to everyone below, and to everyone who supports the project privately. ❤️
+
+If WG Tunnel is useful to you, please consider [sponsoring the project](https://github.com/sponsors/zaneschepke).
+
+<p align="center">
+  <a href="https://github.com/wgtunnel/sponsors">
+    <img src="https://raw.githubusercontent.com/wgtunnel/sponsors/master/output/sponsors.svg" alt="WG Tunnel sponsors" />
+  </a>
+</p>
+
 ## Translation
 
 Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgtunnel/invite?h=11b5b7bf2099293095775d4477320c772818907).
@@ -110,7 +131,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
   <tbody>
     <tr>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/zaneschepke"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16294570/medium/965e75d46c8e69124d9ad93b6648d70a.jpg" />
+        <a href="https://crowdin.com/profile/zaneschepke"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16294570/medium/965e75d46c8e69124d9ad93b6648d70a.jpg" />
           <br />
           <sub><b>Zane Schepke</b></sub>
           <br />
@@ -119,7 +140,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>249913 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/gustvroch"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18012629/medium/3d1956df7495a5738f711d82b2e4f374.jpeg" />
+        <a href="https://crowdin.com/profile/gustvroch"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18012629/medium/3d1956df7495a5738f711d82b2e4f374.jpeg" />
           <br />
           <sub><b>Gustavo Rocha</b></sub>
           <br />
@@ -128,7 +149,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>5408 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/martinellimarco"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17936585/medium/3e4a64d969fa19dca9cda5134eb75ace.png" />
+        <a href="https://crowdin.com/profile/martinellimarco"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17936585/medium/3e4a64d969fa19dca9cda5134eb75ace.png" />
           <br />
           <sub><b>Marco Martinelli</b></sub>
           <br />
@@ -137,7 +158,14 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>4911 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/Pida88"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17799913/medium/ac2cec66927300857724bef7bd432cd3.jpg" />
+        <a href="https://crowdin.com/profile/Matthaiks"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/13139078/medium/27126ff13e6785d239e4cf1d47016adc.png" />
+          <br />
+          <sub><b>Matthaiks</b></sub></a>
+        <br />
+        <sub><b>2241 words</b></sub>
+      </td>
+      <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/Pida88"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17799913/medium/ac2cec66927300857724bef7bd432cd3.jpg" />
           <br />
           <sub><b>Petr Sedl</b></sub>
           <br />
@@ -146,7 +174,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>2211 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/sosboy-san"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18007463/medium/097318a3b23c3de1eb32ef09893be3a5.png" />
+        <a href="https://crowdin.com/profile/sosboy-san"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18007463/medium/097318a3b23c3de1eb32ef09893be3a5.png" />
           <br />
           <sub><b>HIDE</b></sub>
           <br />
@@ -155,14 +183,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>2168 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/Matthaiks"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/13139078/medium/27126ff13e6785d239e4cf1d47016adc.png" />
-          <br />
-          <sub><b>Matthaiks</b></sub></a>
-        <br />
-        <sub><b>2130 words</b></sub>
-      </td>
-      <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/Surfoo"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/12385147/medium/2d69c468ab233ce1d371a4323309190e_default.png" />
+        <a href="https://crowdin.com/profile/Surfoo"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/12385147/medium/2d69c468ab233ce1d371a4323309190e_default.png" />
           <br />
           <sub><b>Surfoo</b></sub></a>
         <br />
@@ -171,7 +192,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
     </tr>
     <tr>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/cyanwolfg"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15465504/medium/c294e2b66970ece817e0639c12319b48.png" />
+        <a href="https://crowdin.com/profile/cyanwolfg"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15465504/medium/c294e2b66970ece817e0639c12319b48.png" />
           <br />
           <sub><b>CyanWolf</b></sub>
           <br />
@@ -180,14 +201,14 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>1306 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/solokot"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/12939368/medium/23417b511371f5884018368baa1de8f3.jpg" />
+        <a href="https://crowdin.com/profile/solokot"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/12939368/medium/23417b511371f5884018368baa1de8f3.jpg" />
           <br />
           <sub><b>solokot</b></sub></a>
         <br />
         <sub><b>1254 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/EvanTechDev"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17786633/medium/75db2d8a253d39f149683c270378d8c0.jpeg" />
+        <a href="https://crowdin.com/profile/EvanTechDev"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17786633/medium/75db2d8a253d39f149683c270378d8c0.jpeg" />
           <br />
           <sub><b>Evan Huang</b></sub>
           <br />
@@ -196,14 +217,14 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>1120 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/Kachelkaiser"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14763406/medium/41a6a5b4c31c125385ed16dc64bcdc3e.jpg" />
+        <a href="https://crowdin.com/profile/Kachelkaiser"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14763406/medium/41a6a5b4c31c125385ed16dc64bcdc3e.jpg" />
           <br />
           <sub><b>Kachelkaiser</b></sub></a>
         <br />
         <sub><b>1058 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/alis36"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17816977/medium/be84bd9763853d31c10c09f3708fb72b.jpeg" />
+        <a href="https://crowdin.com/profile/alis36"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17816977/medium/be84bd9763853d31c10c09f3708fb72b.jpeg" />
           <br />
           <sub><b>Ali Saeedi</b></sub>
           <br />
@@ -212,7 +233,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>1050 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/justcontributor"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/13442389/medium/a6e71d4e535abf3b6d5c954658a93c70.jpg" />
+        <a href="https://crowdin.com/profile/justcontributor"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/13442389/medium/a6e71d4e535abf3b6d5c954658a93c70.jpg" />
           <br />
           <sub><b>그냥기여자</b></sub>
           <br />
@@ -221,7 +242,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>965 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/LEDPixel"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17784119/medium/fb3350aedffaf9c73b3f9de283b92b3e_default.png" />
+        <a href="https://crowdin.com/profile/LEDPixel"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17784119/medium/fb3350aedffaf9c73b3f9de283b92b3e_default.png" />
           <br />
           <sub><b>LEDPixel</b></sub></a>
         <br />
@@ -230,7 +251,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
     </tr>
     <tr>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/tehb29"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17950253/medium/73287160ada318e24dae684912e5f3d5.png" />
+        <a href="https://crowdin.com/profile/tehb29"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17950253/medium/73287160ada318e24dae684912e5f3d5.png" />
           <br />
           <sub><b>Den</b></sub>
           <br />
@@ -239,14 +260,14 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>460 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/pixnet"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17785035/medium/ba0625fb3822f186f2a2892f443d5af9_default.png" />
+        <a href="https://crowdin.com/profile/pixnet"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17785035/medium/ba0625fb3822f186f2a2892f443d5af9_default.png" />
           <br />
           <sub><b>pixnet</b></sub></a>
         <br />
         <sub><b>378 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/zlronron159"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/13014680/medium/54f9e03c69b4f779ba7ef0f6e2ea70c7.jpg" />
+        <a href="https://crowdin.com/profile/zlronron159"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/13014680/medium/54f9e03c69b4f779ba7ef0f6e2ea70c7.jpg" />
           <br />
           <sub><b>ron</b></sub>
           <br />
@@ -255,7 +276,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>320 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/ppac"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14481388/medium/a640e3856ebc6794ff424b663627bf6f.png" />
+        <a href="https://crowdin.com/profile/ppac"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14481388/medium/a640e3856ebc6794ff424b663627bf6f.png" />
           <br />
           <sub><b>Philip</b></sub>
           <br />
@@ -264,21 +285,21 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>273 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/YuryKomar"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17782179/medium/687a5b3ebd16654bef045ab89c24d237_default.png" />
+        <a href="https://crowdin.com/profile/YuryKomar"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17782179/medium/687a5b3ebd16654bef045ab89c24d237_default.png" />
           <br />
           <sub><b>YuryKomar</b></sub></a>
         <br />
         <sub><b>271 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/TrainsLater"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17735369/medium/fb369833f9b67141e2823873bfbacde2_default.png" />
+        <a href="https://crowdin.com/profile/TrainsLater"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17735369/medium/fb369833f9b67141e2823873bfbacde2_default.png" />
           <br />
           <sub><b>TrainsLater</b></sub></a>
         <br />
         <sub><b>265 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/georgybog"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14779108/medium/da357a1603284460ec743f3c8cb51ba5.png" />
+        <a href="https://crowdin.com/profile/georgybog"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14779108/medium/da357a1603284460ec743f3c8cb51ba5.png" />
           <br />
           <sub><b>georgybog</b></sub></a>
         <br />
@@ -287,7 +308,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
     </tr>
     <tr>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/ufukart"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/12724106/medium/158aab39c13c4ee751d500c8fdc7b751.png" />
+        <a href="https://crowdin.com/profile/ufukart"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/12724106/medium/158aab39c13c4ee751d500c8fdc7b751.png" />
           <br />
           <sub><b>Ufuk Baser</b></sub>
           <br />
@@ -296,14 +317,14 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>187 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/noname000"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18006399/medium/d6ef0eced0af368dcb3ce35e3a07b696_default.png" />
+        <a href="https://crowdin.com/profile/noname000"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18006399/medium/d6ef0eced0af368dcb3ce35e3a07b696_default.png" />
           <br />
           <sub><b>noname000</b></sub></a>
         <br />
         <sub><b>131 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/darbrzozo"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17844297/medium/80791831ba4d2a563c6044832cd1a9e7.png" />
+        <a href="https://crowdin.com/profile/darbrzozo"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17844297/medium/80791831ba4d2a563c6044832cd1a9e7.png" />
           <br />
           <sub><b>Dariusz</b></sub>
           <br />
@@ -313,7 +334,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
       </td>
     </tr>
   </tbody>
-</table>
+</table><a href="https://translate.wgtunnel.com/project/wgtunnel/invite?h=11b5b7bf2099293095775d4477320c772818907" target="_blank">Translate in Crowdin 🚀</a>
 <!-- CROWDIN-CONTRIBUTORS-END -->
 
 ## Acknowledgements
