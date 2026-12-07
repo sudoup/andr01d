@@ -14,6 +14,7 @@ import android.net.NetworkRequest
 import android.net.wifi.SupplicantState
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.SystemClock
 import android.provider.Settings
 import android.system.OsConstants
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.WifiDetectionMethod.DEFAULT
@@ -78,11 +79,12 @@ class AndroidNetworkMonitor(
         const val WIFI_INFO_SHELL_COMMAND = "cmd wifi status"
         const val SHELL_COMMAND_TIMEOUT_MS = 2_000L
 
-        // Addresses the kernel will not use as a source
+        // Wi-Fi addresses start tentative, and Android sends no update when only
+        // the flags change, so the address would look tentative for the whole connection
+        private const val IPV6_RELOG_MS = 30_000L
+
         private val UNUSABLE_ADDRESS_FLAGS =
-            OsConstants.IFA_F_DEPRECATED or
-                OsConstants.IFA_F_TENTATIVE or
-                OsConstants.IFA_F_DADFAILED
+            OsConstants.IFA_F_DEPRECATED or OsConstants.IFA_F_DADFAILED
     }
 
     enum class WifiDetectionMethod(val value: Int) {
@@ -309,7 +311,39 @@ class AndroidNetworkMonitor(
             }
 
         // NAT64 networks always have both, the prefix alone adds nothing
-        return hasGlobalIpv6 && hasIpv6DefaultRoute
+        val hasIpv6 = hasGlobalIpv6 && hasIpv6DefaultRoute
+        logIpv6Reading(lp, hasIpv6, hasIpv6DefaultRoute)
+        return hasIpv6
+    }
+
+    @Volatile private var lastIpv6Reading: String? = null
+    @Volatile private var lastIpv6LogAt = 0L
+
+    // Kinds and flags only, users share these logs
+    private fun logIpv6Reading(lp: LinkProperties, hasIpv6: Boolean, hasDefaultRoute: Boolean) {
+        val addresses =
+            lp.linkAddresses
+                .filter { it.address is Inet6Address }
+                .joinToString { la ->
+                    val addr = la.address as Inet6Address
+                    val kind =
+                        when {
+                            addr.isLinkLocalAddress -> "link-local"
+                            addr.isUniqueLocal() || addr.isSiteLocalAddress -> "local"
+                            else -> "global"
+                        }
+                    "$kind flags=0x${la.flags.toString(16)}"
+                }
+        val v6Routes = lp.routes.count { it.destination.address is Inet6Address }
+        val nat64 = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && lp.nat64Prefix != null
+        val reading =
+            "${lp.interfaceName}: ipv6=$hasIpv6 defaultRoute=$hasDefaultRoute " +
+                "v6Routes=$v6Routes nat64=$nat64 addresses=[$addresses]"
+        val now = SystemClock.elapsedRealtime()
+        if (reading == lastIpv6Reading && now - lastIpv6LogAt < IPV6_RELOG_MS) return
+        lastIpv6Reading = reading
+        lastIpv6LogAt = now
+        Timber.i("IPv6 reading %s", reading)
     }
 
     private fun Inet6Address.isUniqueLocal(): Boolean = (address[0].toInt() and 0xfe) == 0xfc
