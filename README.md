@@ -6,7 +6,7 @@
 
 **An advanced, open-source client for [WireGuard](https://www.wireguard.com/) and [AmneziaWG](https://docs.amnezia.org/documentation/amnezia-wg/) on Android.**
 
-Auto-tunneling, tunnel-in-a-tunnel multihop, a tunnel-independent kill switch, local SOCKS5/HTTP proxying and much more, inspired by the official WireGuard app.
+Auto-tunneling, multihop, a tunnel-independent kill switch, encrypted and split DNS, local proxying, and AmneziaWG obfuscation.
 
 [![Zapstore](https://img.shields.io/badge/Zapstore-555?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOSIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDE5IDMyIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTguODM3OSAxMy45NzExTDguODQ5NTYgMC4zNTYwODZDOC4zMDQ2NCAtMC4zODY2ODQgNy4xMDQzOCAwLjEyODQ3OSA3LjMwMTAzIDEuMDIwNzNMOS4wNDY4NiA4Ljk0MjMyQzkuMTYyNjggOS40Njc4MyA4Ljc0ODg3IDkuOTYyNjYgOC4xOTY0MSA5Ljk1OTNMMC44NzEwMzIgOS45MTQ3N0MwLjE5NDkzNCA5LjkxMDY2IC0wLjIyMzk3NSAxMC42MjkzIDAuMTI2NzQ4IDExLjE5MTZMNy42OTc0MyAyMy4zMjk3QzcuOTk5NTcgMjMuODE0MSA3LjczMjY0IDI0LjQ0NDcgNy4xNjc0NCAyNC41ODE2TDUuNDA5NTggMjUuMDA3NkM0LjcwMTk5IDI1LjE3OSA0LjUxNzI3IDI2LjA3MzQgNS4xMDE4NiAyNi40OTc0TDEyLjQ1NzIgMzEuODMyNkMxMi45NTU0IDMyLjE5NCAxMy42NzExIDMxLjk0MTEgMTMuODE0NyAzMS4zNTI5TDE1Ljg1MDUgMjMuMDE1MkMxNi4wMTM3IDIyLjM0NjUgMTUuMzI4MSAyMS43ODAxIDE0LjY3NjIgMjIuMDQ1MkwxMy4wNjYxIDIyLjcwMDFDMTIuNTYxOSAyMi45MDUyIDExLjk5MSAyMi42MDkyIDExLjg4NDkgMjIuMDg3N0wxMC43NTIxIDE2LjUyMjRDMTAuNjQ4NiAxNi4wMTQgMTEuMDM4IDE1LjUzNjUgMTEuNTcwNCAxNS41MTg4TDE4LjE2MzkgMTUuMjk5OEMxOC44NTI5IDE1LjI3NjkgMTkuMjM4MyAxNC41MTcgMTguODM3OSAxMy45NzExWiIvPjwvc3ZnPg%3D%3D&logoColor=white)](https://zapstore.dev/apps/com.zaneschepke.wireguardautotunnel)
 [![Google Play](https://img.shields.io/badge/Google_Play-555?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.zaneschepke.wireguardautotunnel)
@@ -15,7 +15,7 @@ Auto-tunneling, tunnel-in-a-tunnel multihop, a tunnel-independent kill switch, l
 [![Obtainium](https://img.shields.io/badge/Obtainium-555?style=for-the-badge&logo=obtainium&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.zaneschepke.wireguardautotunnel%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fzaneschepke%2Fwgtunnel%22%2C%22author%22%3A%22zaneschepke%22%2C%22name%22%3A%22WG%20Tunnel%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22WG%20Tunnel%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22Zane%20Schepke%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3Anull%7D)
 [![GitHub](https://img.shields.io/badge/GitHub-555?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wgtunnel/android/releases/latest)
 
-[![Latest release](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2Fwgtunnel%2Fandroid%2Freleases%2Flatest&query=%24.tag_name&label=release&style=for-the-badge&labelColor=555&color=79C0FF)](https://github.com/wgtunnel/android/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/wgtunnel/android?label=release&style=for-the-badge&labelColor=555&color=79C0FF)](https://github.com/wgtunnel/android/releases/latest)
 [![Reproducible build](https://shields.rbtlog.dev/simple/com.zaneschepke.wireguardautotunnel?style=for-the-badge)](https://shields.rbtlog.dev/com.zaneschepke.wireguardautotunnel)
 [![License](https://img.shields.io/github/license/wgtunnel/android?style=for-the-badge&labelColor=555&color=F2C94C)](LICENSE)
 
@@ -40,22 +40,20 @@ Auto-tunneling, tunnel-in-a-tunnel multihop, a tunnel-independent kill switch, l
 
 ## Features
 
-- **Auto-Tunneling:** Automatically activate tunnels based on your device's active network details.
-- **Deferred Endpoint Bootstrapping:** Safely resolves endpoints and updates peers after the tunnel is up for better reliability and leak protection on startup.
-- **Multihop:** Tunnel through another tunnel so traffic passes through more than one hop.
-- **Handshake Monitoring:** Real-time handshake monitoring for tunnel health feedback.
-- **AmneziaWG Support:** Full support for AmneziaWG 2.0 through 3.1, providing robust censorship protection.
-- **Split Tunneling:** Flexible support for routing specific apps or traffic through the VPN.
-- **Split & Encrypted DNS:** Resolve DNS through the tunnel using plain DNS, DoT, or DoH, and optionally split by domain suffix (tunnel or system).
-- **Local Proxy Mode:** Expose WireGuard tunnels over a local SOCKS5 or HTTP proxy to browsers or firewall apps (like AdGuard).
-- **Lockdown Mode:** Advanced in-app kill switch that blocks all traffic while the tunnel is down.
-- **Quick Controls:** Quick Settings tile and home screen shortcuts for easy toggling.
-- **Remote Control Support:** Intent-based automation for controlling tunnels and auto-tunneling from automation apps (like Tasker).
-- **Dynamic DNS Handling:** Automatically detect and update endpoints on server IP changes without requiring a restart.
-- **IPv6 Endpoints:** Automatically upgrade to IPv6 endpoints or fall back to IPv4 based on network conditions without requiring a restart.
-- **Android TV Support:** Full support for nearly all features on Android TV.
+- **Auto-tunneling:** Turn tunnels on, off, or switch them based on network conditions.
+- **Kill switch:** Block all traffic outside the tunnel, even when no tunnel is running.
+- **AmneziaWG obfuscation:** Resist DPI-based blocking, with obfuscation that works on AmneziaWG and standard WireGuard servers.
+- **Multihop:** Send a tunnel through another tunnel, on your device.
+- **Encrypted and split DNS:** Use DoH or DoT for DNS and for looking up your server, split DNS by domain, and control stray DNS requests.
+- **Reliable connections:** Traffic is protected from the moment a tunnel starts. Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
+- **Split tunneling:** Choose which apps use the tunnel.
+- **Local proxy:** Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
 
-## Building
+Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more. See the [full feature list](https://wgtunnel.com/docs/features) on the website.
+
+WG Tunnel doesn't include any VPN servers. You'll need a WireGuard or AmneziaWG config from your VPN provider or your own server. See [Getting Started](https://wgtunnel.com/docs/getting-started) to set up your first tunnel.
+
+## Development
 
 ### App build
 
@@ -78,11 +76,11 @@ parent/
 ```sh
 cd /path/to/parent
 git clone https://github.com/wgtunnel/android
-git clone https://github.com/wgtunnel/core
+git clone --recurse-submodules https://github.com/wgtunnel/core
 cd android
 ```
 
-You also need the [core build requirements](https://github.com/wgtunnel/core#requirements) (JDK 21, Android NDK, `make`, a C toolchain).
+You also need the [core build requirements](https://github.com/wgtunnel/core#requirements) (JDK 21, Android SDK and NDK, `make`, a C toolchain).
 
 Then switch Gradle from Maven Central to the composite build:
 
@@ -365,6 +363,8 @@ Thank you to the following:
 - [WireGuard](https://www.wireguard.com/) - Jason A. Donenfeld (https://github.com/WireGuard/wireguard-android)
 - [AmneziaWG](https://docs.amnezia.org/documentation/amnezia-wg/) - Amnezia Team (https://github.com/amnezia-vpn/amneziawg-android)
 - [JetBrains](https://jetbrains.com) - For supporting open-source developers with free software licenses.
+
+WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.
 
 ## Contributing
 
