@@ -31,7 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -50,7 +50,6 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.ConfigGlobal
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Display
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Dns
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Donate
-import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.EntryTunnel
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.GlobalAmnezia
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.IPv6
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Language
@@ -62,7 +61,6 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Logs
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Monitoring
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.MonitoringAndRecovery
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Notifications
-import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.PreferredTunnel
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.ProxySettings
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Security
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Settings
@@ -75,7 +73,6 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.TunnelSettings
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Tunnels
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.WifiDetectionMethod
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.WifiPreferences
-import com.zaneschepke.wireguardautotunnel.ui.navigation.TunnelNetwork
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.sideeffect.LocalSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.state.GlobalAppUiState
@@ -90,16 +87,16 @@ fun currentRouteAsNavbarState(
     navController: NavController,
 ): State<NavbarState> {
     val keyboardController = LocalSoftwareKeyboardController.current
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
-    return remember(route, globalState) {
+    return remember(route, globalState, resources) {
         derivedStateOf {
             when (route) {
                 Appearance -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.appearance),
+                        topTitle = resources.getString(R.string.appearance),
                     )
                 }
                 AutoTunnel -> {
@@ -108,7 +105,7 @@ fun currentRouteAsNavbarState(
                         topTitle =
                             if (!globalState.isLocationDisclosureShown) null
                             else {
-                                context.getString(R.string.auto_tunnel)
+                                resources.getString(R.string.auto_tunnel)
                             },
                     )
                 }
@@ -116,21 +113,21 @@ fun currentRouteAsNavbarState(
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.display_theme),
+                        topTitle = resources.getString(R.string.display_theme),
                     )
                 }
                 Route.TunnelDetails -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.tunnel_details),
+                        topTitle = resources.getString(R.string.tunnel_details),
                     )
                 }
                 Dns -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.dns_settings),
+                        topTitle = resources.getString(R.string.dns_settings),
                         topTrailing = {
                             IconButton(
                                 onClick = {
@@ -147,21 +144,21 @@ fun currentRouteAsNavbarState(
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.language),
+                        topTitle = resources.getString(R.string.language),
                     )
                 }
                 Notifications -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.notifications),
+                        topTitle = resources.getString(R.string.notifications),
                     )
                 }
                 LockdownSettings -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.lockdown_settings),
+                        topTitle = resources.getString(R.string.lockdown_settings),
                         topTrailing = {
                             IconButton(
                                 onClick = {
@@ -178,7 +175,7 @@ fun currentRouteAsNavbarState(
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.licenses),
+                        topTitle = resources.getString(R.string.licenses),
                     )
                 }
                 LocationDisclosure -> {
@@ -191,7 +188,7 @@ fun currentRouteAsNavbarState(
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = false,
-                        topTitle = context.getString(R.string.logs),
+                        topTitle = resources.getString(R.string.logs),
                         topTrailing = {
                             IconButton(
                                 onClick = {
@@ -209,7 +206,7 @@ fun currentRouteAsNavbarState(
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.proxy_settings),
+                        topTitle = resources.getString(R.string.proxy_settings),
                         topTrailing = {
                             IconButton(
                                 onClick = {
@@ -225,7 +222,7 @@ fun currentRouteAsNavbarState(
                 Settings -> {
                     NavbarState(
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.settings),
+                        topTitle = resources.getString(R.string.settings),
                     )
                 }
                 is ConfigEdit -> {
@@ -233,7 +230,7 @@ fun currentRouteAsNavbarState(
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = tunnelName ?: context.getString(R.string.new_tunnel),
+                        topTitle = tunnelName ?: resources.getString(R.string.new_tunnel),
                         topTrailing = {
                             IconButton(
                                 onClick = {
@@ -274,7 +271,7 @@ fun currentRouteAsNavbarState(
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
-                        topTitle = context.getString(R.string.amnezia_for_all_tunnels),
+                        topTitle = resources.getString(R.string.amnezia_for_all_tunnels),
                         topTrailing = {
                             IconButton(
                                 onClick = {
@@ -291,7 +288,7 @@ fun currentRouteAsNavbarState(
                 is SplitTunnelGlobal -> {
                     val tunnelName =
                         if (route is SplitTunnel) globalState.tunnelNames[route.id]
-                        else context.getString(R.string.splt_tunneling)
+                        else resources.getString(R.string.splt_tunneling)
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         topTitle = tunnelName ?: "",
@@ -365,14 +362,14 @@ fun currentRouteAsNavbarState(
                 }
                 Support -> {
                     NavbarState(
-                        topTitle = context.getString(R.string.support),
+                        topTitle = resources.getString(R.string.support),
                         showBottomItems = true,
                     )
                 }
                 AndroidIntegrations -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.android_integrations),
+                        topTitle = resources.getString(R.string.android_integrations),
                         showBottomItems = true,
                     )
                 }
@@ -419,13 +416,13 @@ fun currentRouteAsNavbarState(
                                 globalState.isReorderMode &&
                                     globalState.reorderScopeTitle != null ->
                                     globalState.reorderScopeTitle
-                                globalState.isReorderMode -> context.getString(R.string.reorder)
+                                globalState.isReorderMode -> resources.getString(R.string.reorder)
                                 selecting ->
-                                    context.getString(
+                                    resources.getString(
                                         R.string.n_selected,
                                         globalState.selectedTunnelCount,
                                     )
-                                else -> context.getString(R.string.tunnels)
+                                else -> resources.getString(R.string.tunnels)
                             },
                         topTrailing = {
                             when {
@@ -562,41 +559,44 @@ fun currentRouteAsNavbarState(
                 WifiDetectionMethod -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.wifi_detection_method),
+                        topTitle = resources.getString(R.string.wifi_detection_method),
                         showBottomItems = true,
                     )
                 }
                 Donate -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.donate_title),
+                        topTitle = resources.getString(R.string.donate_title),
                         showBottomItems = true,
                     )
                 }
                 Addresses -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.addresses),
+                        topTitle = resources.getString(R.string.addresses),
                         showBottomItems = true,
                     )
                 }
                 is WifiPreferences -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.wifi_settings),
+                        topTitle = resources.getString(R.string.wifi_settings),
                         showBottomItems = true,
                     )
                 }
-                is PreferredTunnel -> {
-                    val title =
-                        when (route.tunnelNetwork) {
-                            TunnelNetwork.MOBILE_DATA,
-                            TunnelNetwork.ETHERNET -> context.getString(R.string.preferred_tunnel)
-                            TunnelNetwork.WIFI -> context.getString(R.string.tunnel_mapping)
-                        }
+                is Route.TunnelPicker -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = title,
+                        topTitle = resources.getString(route.kind.titleRes),
+                        showBottomItems = true,
+                    )
+                }
+                is Route.WifiRules -> {
+                    NavbarState(
+                        topLeading = { TvBackButton { navController.pop() } },
+                        topTitle =
+                            globalState.tunnelNames[route.id]
+                                ?: resources.getString(R.string.tunnel_mapping),
                         showBottomItems = true,
                     )
                 }
@@ -674,42 +674,42 @@ fun currentRouteAsNavbarState(
                 is IPv6 -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.ipv6_settings),
+                        topTitle = resources.getString(R.string.ipv6_settings),
                         showBottomItems = true,
                     )
                 }
-                is EntryTunnel -> {
+                is Route.Failover -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.entry_tunnel),
+                        topTitle = resources.getString(R.string.tunnel_fallback),
                         showBottomItems = true,
                     )
                 }
                 is TunnelGlobals -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.tunnel_globals),
+                        topTitle = resources.getString(R.string.tunnel_globals),
                         showBottomItems = true,
                     )
                 }
                 is Advanced -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.advanced),
+                        topTitle = resources.getString(R.string.advanced),
                         showBottomItems = true,
                     )
                 }
                 is Security -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.security),
+                        topTitle = resources.getString(R.string.security),
                         showBottomItems = true,
                     )
                 }
                 is Monitoring -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.monitoring),
+                        topTitle = resources.getString(R.string.monitoring),
                         showBottomItems = true,
                     )
                 }
@@ -718,7 +718,7 @@ fun currentRouteAsNavbarState(
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         topTitle =
-                            context.getString(
+                            resources.getString(
                                 if (route is MonitoringAndRecovery) R.string.monitoring_and_recovery
                                 else R.string.tunnel_recovery,
                             ),

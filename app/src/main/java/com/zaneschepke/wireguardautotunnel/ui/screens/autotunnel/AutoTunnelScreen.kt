@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PublicOff
 import androidx.compose.material.icons.outlined.RestartAlt
+import androidx.compose.material.icons.outlined.SettingsBackupRestore
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.SignalCellular4Bar
 import androidx.compose.material.icons.outlined.VpnLock
@@ -39,6 +40,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.SpanStyle
@@ -47,7 +49,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.zaneschepke.networkmonitor.ActiveNetwork
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor
 import com.zaneschepke.wireguardautotunnel.R
@@ -61,7 +62,7 @@ import com.zaneschepke.wireguardautotunnel.ui.common.dialog.InfoDialog
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
-import com.zaneschepke.wireguardautotunnel.ui.navigation.TunnelNetwork
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickerKind
 import com.zaneschepke.wireguardautotunnel.util.extensions.launchAppSettings
 import com.zaneschepke.wireguardautotunnel.util.extensions.launchLocationServicesSettings
 import com.zaneschepke.wireguardautotunnel.viewmodel.AutoTunnelViewModel
@@ -70,13 +71,13 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.viewmodel.koinActivityViewModel
 import org.orbitmvi.orbit.compose.collectAsState
 
-@OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun AutoTunnelScreen(
     viewModel: AutoTunnelViewModel = koinViewModel(),
     sharedViewModel: SharedAppViewModel = koinActivityViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val navController = LocalNavController.current
     val isTv = LocalIsAndroidTV.current
 
@@ -157,19 +158,19 @@ fun AutoTunnelScreen(
             )
         }
         Column {
-            val (title, buttonText, icon) =
-                remember(uiState.autoTunnelActive) {
+            val [title, buttonText, icon] =
+                remember(uiState.autoTunnelActive, resources) {
                     when (uiState.autoTunnelActive) {
                         true ->
                             Triple(
-                                context.getString(R.string.auto_tunnel_running),
-                                context.getString(R.string.stop),
+                                resources.getString(R.string.auto_tunnel_running),
+                                resources.getString(R.string.stop),
                                 Icons.Outlined.CheckCircle,
                             )
                         false ->
                             Triple(
-                                context.getString(R.string.auto_tunnel_not_running),
-                                context.getString(R.string.start),
+                                resources.getString(R.string.auto_tunnel_not_running),
+                                resources.getString(R.string.start),
                                 Icons.Outlined.Info,
                             )
                     }
@@ -207,14 +208,15 @@ fun AutoTunnelScreen(
             )
 
             val localizedNetworkType by
-                remember(uiState.connectivityState) {
+                remember(uiState.connectivityState, resources) {
                     derivedStateOf {
                         when (uiState.connectivityState?.activeNetwork) {
-                            is ActiveNetwork.Wifi -> context.getString(R.string.wifi)
-                            is ActiveNetwork.Ethernet -> context.getString(R.string.ethernet)
-                            is ActiveNetwork.Cellular -> context.getString(R.string.mobile_data)
-                            is ActiveNetwork.Disconnected -> context.getString(R.string.no_network)
-                            null -> context.getString(R.string.no_network)
+                            is ActiveNetwork.Wifi -> resources.getString(R.string.wifi)
+                            is ActiveNetwork.Ethernet -> resources.getString(R.string.ethernet)
+                            is ActiveNetwork.Cellular -> resources.getString(R.string.mobile_data)
+                            is ActiveNetwork.Disconnected ->
+                                resources.getString(R.string.no_network)
+                            null -> resources.getString(R.string.no_network)
                         }
                     }
                 }
@@ -326,7 +328,7 @@ fun AutoTunnelScreen(
                         },
                     )
                 },
-                onClick = { navController.push(Route.PreferredTunnel(TunnelNetwork.MOBILE_DATA)) },
+                onClick = { navController.push(Route.TunnelPicker(TunnelPickerKind.MOBILE_DATA)) },
             )
             SurfaceRow(
                 leading = { Icon(Icons.Outlined.SettingsEthernet, contentDescription = null) },
@@ -349,7 +351,7 @@ fun AutoTunnelScreen(
                         },
                     )
                 },
-                onClick = { navController.push(Route.PreferredTunnel(TunnelNetwork.ETHERNET)) },
+                onClick = { navController.push(Route.TunnelPicker(TunnelPickerKind.ETHERNET)) },
             )
             SurfaceRow(
                 leading = { Icon(Icons.Outlined.PublicOff, contentDescription = null) },
@@ -420,6 +422,24 @@ fun AutoTunnelScreen(
                 onClick = {
                     viewModel.setRespectOtherVpn(
                         !uiState.autoTunnelSettings.isRespectOtherVpnEnabled,
+                    )
+                },
+            )
+            SurfaceRow(
+                leading = { Icon(Icons.Outlined.SettingsBackupRestore, contentDescription = null) },
+                title = stringResource(R.string.tunnel_fallback),
+                trailing = {
+                    ThemedSwitch(
+                        checked = uiState.autoTunnelSettings.isTunnelFallbackEnabled,
+                        onClick = { viewModel.setTunnelFallback(it) },
+                    )
+                },
+                description = {
+                    DescriptionText(stringResource(R.string.tunnel_fallback_toggle_desc))
+                },
+                onClick = {
+                    viewModel.setTunnelFallback(
+                        !uiState.autoTunnelSettings.isTunnelFallbackEnabled,
                     )
                 },
             )

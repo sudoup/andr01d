@@ -64,6 +64,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
@@ -125,8 +126,8 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.functions.rememberNavCo
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.AutoTunnelScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.detection.WifiDetectionMethodScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.disclosure.LocationDisclosureScreen
-import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.preferred.PreferredTunnelScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.wifi.WifiSettingsScreen
+import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.wifi.rules.WifiRulesScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.PinLockOverlay
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.PinLockScreen
@@ -150,10 +151,11 @@ import com.zaneschepke.wireguardautotunnel.ui.screens.support.donate.DonateScree
 import com.zaneschepke.wireguardautotunnel.ui.screens.support.donate.crypto.AddressesScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.support.license.LicenseScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.TunnelsScreen
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickerScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.TunnelSettingsScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.ConfigScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.edit.ConfigEditScreen
-import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.entry.EntryTunnelScreen
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.failover.FailoverScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.ipv6.IPv6Screen
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.SplitTunnelScreen
 import com.zaneschepke.wireguardautotunnel.ui.theme.AlertRed
@@ -249,6 +251,7 @@ class MainActivity : AppCompatActivity() {
 
         setContent {
             val context = LocalContext.current
+            val resources = LocalResources.current
             val isTv = isRunningOnTv()
             val uiState by viewModel.collectAsState()
 
@@ -317,7 +320,7 @@ class MainActivity : AppCompatActivity() {
                         } else {
                             toaster.show(
                                 message =
-                                    context.getString(R.string.local_network_permission_denied),
+                                    resources.getString(R.string.local_network_permission_denied),
                                 type = ToastType.Warning,
                                 duration = 6000.milliseconds,
                             )
@@ -533,7 +536,9 @@ class MainActivity : AppCompatActivity() {
                                 showLocalNetworkRationale = false
                                 toaster.show(
                                     message =
-                                        context.getString(R.string.local_network_permission_denied),
+                                        resources.getString(
+                                            R.string.local_network_permission_denied,
+                                        ),
                                     type = ToastType.Warning,
                                     duration = 6000.milliseconds,
                                 )
@@ -604,16 +609,16 @@ class MainActivity : AppCompatActivity() {
                             viewModel.setShouldShowDonationSnackbar(false)
                             toaster.show(
                                 message =
-                                    context.getString(R.string.donation_prompt_prefix) +
+                                    resources.getString(R.string.donation_prompt_prefix) +
                                         " " +
-                                        context.getString(R.string.donation_prompt_link) +
+                                        resources.getString(R.string.donation_prompt_link) +
                                         " " +
-                                        context.getString(R.string.donation_prompt_suffix),
+                                        resources.getString(R.string.donation_prompt_suffix),
                                 type = ToastType.Normal,
                                 duration = 30_000L.milliseconds,
                                 action =
                                     TextToastAction(
-                                        text = context.getString(R.string.donate_title),
+                                        text = resources.getString(R.string.donate_title),
                                         onClick = { toastId ->
                                             toaster.dismiss(toastId)
                                             navController.push(Route.Donate)
@@ -627,7 +632,7 @@ class MainActivity : AppCompatActivity() {
                         if (!uiState.isDesktopPromptShown) {
                             viewModel.setDesktopPromptShown(true)
                             toaster.show(
-                                message = context.getString(R.string.desktop_prompt_message),
+                                message = resources.getString(R.string.desktop_prompt_message),
                                 icon = Icons.Outlined.Celebration,
                                 type = ToastType.Normal,
                                 duration = 10_000L.milliseconds,
@@ -772,14 +777,14 @@ class MainActivity : AppCompatActivity() {
                                                             )
                                                         TunnelSettingsScreen(viewModel)
                                                     }
-                                                    entry<Route.Config> { key ->
+                                                    entry<Route.Config> { (val id, val live) ->
                                                         val viewModel: TunnelViewModel =
                                                             koinViewModel(
                                                                 parameters = {
-                                                                    parametersOf(key.id)
+                                                                    parametersOf(id)
                                                                 },
                                                             )
-                                                        ConfigScreen(viewModel, key.live)
+                                                        ConfigScreen(viewModel, live)
                                                     }
                                                     entry<Route.SplitTunnel> { key ->
                                                         val viewModel: SplitTunnelViewModel =
@@ -838,14 +843,18 @@ class MainActivity : AppCompatActivity() {
                                                             )
                                                         IPv6Screen(viewModel)
                                                     }
-                                                    entry<Route.EntryTunnel> { key ->
+                                                    entry<Route.TunnelPicker> { (val kind, val id)
+                                                        ->
+                                                        TunnelPickerScreen(kind, id)
+                                                    }
+                                                    entry<Route.Failover> { key ->
                                                         val viewModel: TunnelViewModel =
                                                             koinViewModel(
                                                                 parameters = {
                                                                     parametersOf(key.id)
                                                                 },
                                                             )
-                                                        EntryTunnelScreen(viewModel)
+                                                        FailoverScreen(viewModel)
                                                     }
                                                     entry<Route.LockdownSettings> {
                                                         LockdownSettingsScreen()
@@ -867,8 +876,8 @@ class MainActivity : AppCompatActivity() {
                                                     entry<Route.License> { LicenseScreen() }
                                                     entry<Route.Donate> { DonateScreen() }
                                                     entry<Route.Addresses> { AddressesScreen() }
-                                                    entry<Route.PreferredTunnel> { key ->
-                                                        PreferredTunnelScreen(key.tunnelNetwork)
+                                                    entry<Route.WifiRules> { key ->
+                                                        WifiRulesScreen(key.id)
                                                     }
                                                     entry<Route.TunnelGlobals> { AdvancedScreen() }
                                                     entry<Route.Advanced> { AdvancedScreen() }
