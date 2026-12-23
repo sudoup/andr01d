@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.ui.screens.settings.components
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -12,14 +13,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.common.button.ThemedSwitch
 import com.zaneschepke.wireguardautotunnel.ui.common.dialog.InfoDialog
 import com.zaneschepke.wireguardautotunnel.ui.common.textbox.CustomTextField
-import com.zaneschepke.wireguardautotunnel.ui.theme.raisedSurface
 
 @Composable
 fun BackupEncryptionDialog(
@@ -81,11 +79,11 @@ fun BackupEncryptionDialog(
                             password = it
                             showPasswordError = false
                         },
-                        containerColor = MaterialTheme.colorScheme.raisedSurface,
+                        containerColor = MaterialTheme.colorScheme.surface,
                         label = { Text(stringResource(R.string.password)) },
-                        visualTransformation =
-                            if (passwordVisible) VisualTransformation.None
-                            else PasswordVisualTransformation(),
+                        textObfuscationMode =
+                            if (passwordVisible) TextObfuscationMode.Visible
+                            else TextObfuscationMode.Hidden,
                         trailing = {
                             IconButton(onClick = { passwordVisible = !passwordVisible }) {
                                 Icon(
@@ -109,9 +107,9 @@ fun BackupEncryptionDialog(
                                 showPasswordError = false
                             },
                             label = { Text(stringResource(R.string.confirm_password)) },
-                            visualTransformation =
-                                if (confirmPasswordVisible) VisualTransformation.None
-                                else PasswordVisualTransformation(),
+                            textObfuscationMode =
+                                if (confirmPasswordVisible) TextObfuscationMode.Visible
+                                else TextObfuscationMode.Hidden,
                             trailing = {
                                 IconButton(
                                     onClick = { confirmPasswordVisible = !confirmPasswordVisible },
@@ -127,7 +125,7 @@ fun BackupEncryptionDialog(
                                     )
                                 }
                             },
-                            containerColor = MaterialTheme.colorScheme.raisedSurface,
+                            containerColor = MaterialTheme.colorScheme.surface,
                             modifier = Modifier.fillMaxWidth(),
                             isError = showPasswordError,
                         )
